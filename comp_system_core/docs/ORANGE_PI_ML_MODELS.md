@@ -42,14 +42,15 @@ training are out. Training happens on a PC or in the cloud.
  PC / Colab (x86 Linux only)                      Orange Pi (on the robot)
  ---------------------------                      ------------------------
  images + labels
-      |  train (Ultralytics, PyTorch)
+      |  train (Trained on Roboflow. Free to train YOLO models with a free account; understandable UI)
       v
    best.pt
-      |  export to ONNX
+      |  export to ONNX (Export by pip installing ultralytics; then run "yolo export model=path/to/best.pt format=onnx")
       v
    best.onnx
       |  rknn-toolkit2: quantize to INT8
-      |  using ~100+ of OUR images
+      |  Two things: Make sure the version of rknn-tookkit2 downloaded is 2.3.2 as of December 14, 2026. This matches the version on orangepi
+      |  Since this conversion is linux, for WSL: make sure you install python version 3.12 so that it can pull these older packages with uv - trentan
       v
    best.rknn  ------------ copy -------------->   rknn-toolkit-lite2 (Python)
                                                   + librknnrt.so (runtime)
